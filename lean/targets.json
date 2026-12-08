@@ -9,5 +9,34 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-204157-E8D9-KimberlingMosesConjecture15",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $(a_n,b_n)_{n\\ge 0}$ be any complementary solution at offset $0$ and let $(\\widehat a_n,\\widehat b_n)_{n\\ge 0}$ be any complementary solution at offset $3$. Thus for every $n\\ge 0$,\n$$a_n=b_{2n}+b_{4n},\\qquad \\widehat a_n=\\widehat b_{2n}+\\widehat b_{4n}+3.$$\n\nFor every nonnegative integer $n$, the signed difference is\n$$\\widehat a_n-a_n=\\begin{cases}3&\\text{if }n\\equiv 0\\pmod{3},\\\\2&\\text{otherwise.}\\end{cases}$$",
+          "title": "Kimberling–Moses Conjecture 15 on the difference between complementary solutions at offsets 0 and 3",
+          "value": "The conjecture gives an exact period-three rule for the change caused by adding 3 to a complementary recurrence with forward indices. Together with the paper’s offset-zero formula, it determines the offset-three first sequence at every index."
+        },
+        "zh": {
+          "statement": "任取偏移为 $0$ 的互补解 $(a_n,b_n)_{n\\ge 0}$ 和偏移为 $3$ 的互补解 $(\\widehat a_n,\\widehat b_n)_{n\\ge 0}$。对每个 $n\\ge 0$，它们满足\n$$a_n=b_{2n}+b_{4n},\\qquad \\widehat a_n=\\widehat b_{2n}+\\widehat b_{4n}+3.$$\n\n对每个非负整数 $n$，有符号差满足\n$$\\widehat a_n-a_n=\\begin{cases}3&\\text{若 }n\\equiv 0\\pmod{3},\\\\2&\\text{其余情形。}\\end{cases}$$",
+          "title": "Kimberling–Moses 猜想 15（偏移 0 与 3 的互补解之差）",
+          "value": "这一猜想精确描述了在含超前下标的互补递推中加入常数 3 后产生的周期三变化。结合论文给出的偏移零公式，它确定了偏移三时第一条序列的每一项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Clark Kimberling",
+          "Peter J. C. Moses"
+        ],
+        "locator": "§4, Conjecture 15, printed and PDF p. 12. 第 4 节猜想 15，印刷页及 PDF 第 12 页。",
+        "path": "README.md",
+        "prior_credit": "Kimberling and Moses posed Conjecture 15 in 2021. Theorem 3 in their paper gives the unshifted solution, and Ilya Bogdanov’s 2019 MathOverflow answer gives the unshifted formula and bounds for offset one. The later TrureTuring theorem KimberlingMosesOffsets.conjecture15 proves the full offset-0 and offset-3 comparison for every pair of qualifying solutions.",
+        "revision": "88fb5e1e4eb9fba39f0224ade63bc516fbec02a2",
+        "sha256": "a8e79be392ab0de8b467043b53faa39c4d372435fdeab305690e8b1daa6ac712"
+      },
+      "state": "preparing",
+      "target_digest": "abdfd3832aeb963b5230cf351ab65796b7d262711d44cea48f97b777d0bef50e"
+    }
+  }
 }
