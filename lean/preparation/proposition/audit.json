@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The term at index zero is present and is positive. The value zero is excluded, since the source partitions positive integers. Strict increase precludes repeated terms in either range, and disjointness precludes equality across the two ranges.",
+      "clause": "complementary-pairs",
+      "conclusion": "The complementary-pair structure describes the qualifying solutions over which the conclusion is universally quantified. Conversely, the ordered positive integer enumerations of two complementary sets satisfy each of these six fields.",
+      "definitions": "StrictMono a and StrictMono b specify strict increase; positivity gives ranges contained in the positive integers. The two remaining fields express that their ranges are disjoint and their union contains every positive integer. Thus they are precisely the increasing enumerations of the complementary sets in §1.",
+      "dependencies": "Section 1, p. 2, defines a as an increasing sequence of positive integers with an infinite complement B, with b its increasing enumeration. The target expresses this using natural-valued functions, StrictMono and the disjointness and coverage fields.",
+      "hypotheses": "All six conditions apply separately to the unshifted pair and to the shifted pair. Since their functions have domain ℕ, the first terms, strict increase and infinite complements are part of the represented structure.",
+      "nonvacuity": "The fixed upstream module constructs blockA and blockB for every offset in {0,2,3,5}. At offset zero their initial terms are 2 and 1, and at offset three they are 5 and 1. The constructed sequences have the six fields and satisfy the recurrence globally.",
+      "quantifiers": "For every pair of functions from the natural indices, the six structure fields quantify over both sequences separately. The disjointness condition quantifies over an index of each sequence, and coverage quantifies over every positive integer.",
+      "scope_and_credit": "The complementary equation framework and its definition come from Clark Kimberling and Peter J. C. Moses. This encoding is used solely to formulate their offset-zero and offset-three Conjecture 15; it does not restrict the complement to a finite experimental prefix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the two first terms are 2 and 5, since both complement sequences start at 1.",
+      "clause": "initial-and-recurrence",
+      "conclusion": "Any qualifying sequence pair must satisfy this recurrence at all n, so the formal predicate corresponds to the displayed equations including their initial terms. The recurrence itself imposes no truncation in n.",
+      "definitions": "The offset parameter c fixes the added nonnegative integer. The recurrence uses the complement at exactly 2n and 4n.",
+      "dependencies": "Theorem 3 and the Section 3 heading cover the offset-zero equation. Section 4 introduces the same equation with constant c and b₀=1. Equation (11) and the fixed Conjecture 15 offsets are consistent with that convention.",
+      "hypotheses": "The initial value is exactly b(0)=1 at each offset, as in the Section 3 and Section 4 headings. Each recurrence is a separate field of the complementary-solution predicate, with offsets instantiated later by the target.",
+      "nonvacuity": "The offset-zero and offset-three block pairs satisfy the displayed recurrence at all indices.",
+      "quantifiers": "For every natural index n including zero, a(n) is b(2n)+b(4n)+c. Each b is a function defined on all natural indices, so the advanced subscripts are within the domain without an extra range premise.",
+      "scope_and_credit": "The initial convention and advanced-index recurrence are stated by Kimberling and Moses in Sections 3 and 4. The target uses natural arithmetic in the recurrence, matching the fact that each index and sequence term is a nonnegative integer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both fixed offsets are nonnegative. The original opening c≥0 has no additional effect.",
+      "clause": "fixed-offsets",
+      "conclusion": "Every two qualifying solutions at these fixed offsets must obey the signed difference formula at every index. The source says let the two sequences be solutions of the displayed equations, so this universal formulation preserves the intended comparison.",
+      "definitions": "Each structure imposes the conditions on its own pair. The fixed offsets instantiate their added constants.",
+      "dependencies": "The original Conjecture 15 on p. 12 displays exactly a_n=b_{2n}+b_{4n} and â_n=b̂_{2n}+b̂_{4n}+3. The comparison offset is also independently visible in the c=3 row of Table 3 on p. 9.",
+      "hypotheses": "The first pair must satisfy KimberlingMosesSolution 0 a b and the second must satisfy KimberlingMosesSolution 3 aHat bHat. Both must independently be increasing complementary solutions with the stated recurrence and initial value.",
+      "nonvacuity": "The fixed upstream blocks_solve proves existence at offsets 0 and 3 and unique_solution proves uniqueness at each offset.",
+      "quantifiers": "The outer quantifier independently ranges over all four sequences a, b, aHat and bHat as functions ℕ → ℕ. The successive implications impose the two solution predicates, after which the conclusion is quantified over every n.",
+      "scope_and_credit": "Conjecture 15 is specifically the offset-3 comparison. Conjectures 14 and 16 concern offsets 2 and 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the difference is 5−2=3. Both residues 1 and 2 are in the otherwise branch.",
+      "clause": "signed-difference",
+      "conclusion": "The difference of the shifted first sequence and base first sequence is 3 if the remainder of n on division by 3 is zero and 2 otherwise. Casting both terms to integers before subtraction preserves the source signed equation in both directions.",
+      "definitions": "Both terms are cast to ℤ before subtraction. Remainder zero is equivalent to divisibility by three.",
+      "dependencies": "Conjecture 15, p. 12. Table 3, p. 9 confirms the rule for the 14 printed terms.",
+      "hypotheses": "The hypotheses are exactly the two fixed offset complementary-solution predicates. There is no additional monotone ordering between the two first sequences, no assumption of a sign for their difference and no finite bound on n.",
+      "nonvacuity": "The upstream theorem proves both branches for arbitrary n and the constructed solutions realize them.",
+      "quantifiers": "The conclusion holds for arbitrary natural n after both qualifying solution pairs are given. The original statement includes the multiple-of-three and nonmultiple-of-three branches for every index, and the preceding N=10000 describes the computational evidence.",
+      "scope_and_credit": "Kimberling and Moses proposed the conjecture in 2021. The later TrureTuring theorem KimberlingMosesOffsets.conjecture15 proves the full conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c9840481fb27e2e6b3eaf9237f897a0f5bc8fe87e7d59c6b7b534242856ba4a2",
+  "repository": "lean4human/L4H-20261208-204157-E8D9-KimberlingMosesConjecture15",
+  "reviewer_operation": "site-review-Ht1I8m92rqjutnXEw7jxUk3IJcbaEtON_iftTGv-4jM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The journal PDF was independently acquired and its SHA-256 matches the supplied version. The authors, publication date (6 February 2021), §1 definition, §4 initial-value convention, and Conjecture 15 all match the frozen manuscript. The frozen Target.lean exactly matches SHA-256 abdfd3832aeb963b5230cf351ab65796b7d262711d44cea48f97b777d0bef50e and preserves the full mathematical scope. The English and Chinese source requests state the same assumptions and signed difference, including n=0 with no upper bound. The original conjecture fixes the offsets as 0 and 3. The earlier computational range N=10000 is evidence for the conjecture, and the nearby adjacent-offset comparison is a separate question. Theorem 3 supplies the unshifted formula, while the later fixed TrureTuring theorem establishes the full comparison. Independent Lean 4.35.0 compilation of the frozen target, pinned upstream module, and proposed solution succeeded with only the standard axioms propext, Classical.choice, and Quot.sound.",
+  "source_digest": "a8e79be392ab0de8b467043b53faa39c4d372435fdeab305690e8b1daa6ac712",
+  "target_id": "proposition"
+}
