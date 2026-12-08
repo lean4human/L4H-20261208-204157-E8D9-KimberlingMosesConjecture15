@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "At each offset, the two sequences are strictly increasing, have positive integer values, and have disjoint ranges whose union is the set of all positive integers.",
+      "id": "complementary-pairs",
+      "lean_fragment": "a_strict : StrictMono a\n  b_strict : StrictMono b\n  a_positive : ∀ n, 0 < a n\n  b_positive : ∀ n, 0 < b n\n  disjoint : ∀ i j, a i ≠ b j\n  covers : ∀ x, 0 < x → (∃ i, a i = x) ∨ (∃ j, b j = x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "They start at index zero, with $b_0=\\widehat b_0=1$.",
+      "id": "initial-and-recurrence",
+      "lean_fragment": "initial : b 0 = 1\n  recurrence : ∀ n, a n = b (2 * n) + b (4 * n) + c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $(a_n,b_n)_{n\\ge 0}$ be any complementary solution at offset $0$ and let $(\\widehat a_n,\\widehat b_n)_{n\\ge 0}$ be any complementary solution at offset $3$.",
+      "id": "fixed-offsets",
+      "lean_fragment": "∀ (a b aHat bHat : ℕ → ℕ),\n    KimberlingMosesSolution 0 a b → KimberlingMosesSolution 3 aHat bHat →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every nonnegative integer $n$, the signed difference is",
+      "id": "signed-difference",
+      "lean_fragment": "∀ n : ℕ, (aHat n : ℤ) - (a n : ℤ) = if n % 3 = 0 then 3 else 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-88fb5e1e4eb9fba39f0224ade63bc516fbec02a2",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture determines the difference of the first sequences at offsets zero and three at every index. Combining it with the offset-zero formula determines the offset-three sequence.",
+      "credit": "Clark Kimberling and Peter J. C. Moses proposed Conjecture 15 in their 2021 Journal of Integer Sequences article. TrureTuring later proves the full statement in KimberlingMosesOffsets.conjecture15 at the pinned commit 0f32282effa807a75103fd2a4049cebab2bf2f71.",
+      "motivation": "The authors observed regular patterns in complementary equations with advanced subscripts. The offset-zero formula in Theorem 3 and Table 3 suggest a period-three difference for offset three.",
+      "statement": "Let $(a_n,b_n)_{n\\ge 0}$ be any complementary solution at offset $0$ and let $(\\widehat a_n,\\widehat b_n)_{n\\ge 0}$ be any complementary solution at offset $3$. Thus for every $n\\ge 0$,\n$$a_n=b_{2n}+b_{4n},\\qquad \\widehat a_n=\\widehat b_{2n}+\\widehat b_{4n}+3.$$\n\nFor every nonnegative integer $n$, the signed difference is\n$$\\widehat a_n-a_n=\\begin{cases}3&\\text{if }n\\equiv 0\\pmod{3},\\\\2&\\text{otherwise.}\\end{cases}$$",
+      "title": "Kimberling–Moses Conjecture 15 on the difference between complementary solutions at offsets 0 and 3"
+    },
+    "zh": {
+      "contribution": "本猜想确定偏移零与三的第一条序列在所有下标上的差。结合偏移零公式，可确定偏移三的第一条序列。",
+      "credit": "Clark Kimberling 与 Peter J. C. Moses 于 2021 年提出猜想 15。TrureTuring 后续在固定提交 0f32282effa807a75103fd2a4049cebab2bf2f71 的 KimberlingMosesOffsets.conjecture15 中证明完整命题。",
+      "motivation": "作者考察含超前下标的互补方程。定理 3 的偏移零公式及表 3 的数据提示偏移三产生周期为三的差值。",
+      "statement": "任取偏移为 $0$ 的互补解 $(a_n,b_n)_{n\\ge 0}$ 和偏移为 $3$ 的互补解 $(\\widehat a_n,\\widehat b_n)_{n\\ge 0}$。对每个 $n\\ge 0$，它们满足\n$$a_n=b_{2n}+b_{4n},\\qquad \\widehat a_n=\\widehat b_{2n}+\\widehat b_{4n}+3.$$\n\n对每个非负整数 $n$，有符号差满足\n$$\\widehat a_n-a_n=\\begin{cases}3&\\text{若 }n\\equiv 0\\pmod{3},\\\\2&\\text{其余情形。}\\end{cases}$$",
+      "title": "Kimberling–Moses 猜想 15（偏移 0 与 3 的互补解之差）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-204157-E8D9-KimberlingMosesConjecture15",
+  "review_scope": {
+    "boundary_cases": "The zero index is included. The recurrence there gives a₀=2 and â₀=5. Every positive index falls in exactly one of the two residue branches.",
+    "correspondence": {
+      "conclusion": "At every natural index n, shifted minus base in ℤ equals 3 when 3 divides n and 2 otherwise.",
+      "correspondence": "Each field of KimberlingMosesSolution directly represents an assumption from the source. Positive natural values represent positive integers, StrictMono represents their strictly increasing enumeration, and disjointness and coverage encode the complement. The two implications quantify over arbitrary solutions at the fixed offsets. Integer subtraction and remainder preserve the stated signed difference.",
+      "definitions": "The two sequences at each offset increase strictly, take positive integer values, have disjoint ranges, and cover all positive integers. Their complement begins at index zero with b₀=1.",
+      "hypotheses": "The recurrence a(n)=b(2n)+b(4n)+c holds for every natural index, with c=0 for the base pair and c=3 for the shifted pair.",
+      "reviewer": "site-review-Ht1I8m92rqjutnXEw7jxUk3IJcbaEtON_iftTGv-4jM",
+      "scope": "The printed Conjecture 15 concerns precisely offsets 0 and 3. The preceding N=10000 describes experimental evidence. Conjectures 14 and 16 use other offsets and Example 11 compares adjacent offsets on a specified window.",
+      "source_statement": "Clark Kimberling and Peter J. C. Moses, Complementary Equations with Advanced Subscripts, Journal of Integer Sequences 24 (2021), Article 21.3.3, Conjecture 15 in §4, printed p. 12. The journal PDF SHA-256 is 6a3960f8265c40450610ace2f1d66dcbc00be8f6ee601d03deee771e47ed37be."
+    },
+    "dependencies": "The journal paper §1, §3 Theorem 3, §4 heading, Table 3, equation (11), and Conjecture 15. Target.lean imports Mathlib.Order.Monotone.Basic.",
+    "domains": "Four functions ℕ → ℕ, each pair enumerating the positive integers by complementarity, with signed differences in ℤ.",
+    "nonvacuity": "The pinned Lean module constructs actual solutions at offsets zero and three with blocks_solve and proves uniqueness with unique_solution. It checks the comparison for arbitrary qualifying pairs.",
+    "preparer": "site-publication-88fb5e1e4eb9fba39f0224ade63bc516fbec02a2",
+    "reviewer": "site-review-Ht1I8m92rqjutnXEw7jxUk3IJcbaEtON_iftTGv-4jM",
+    "source_sha256": "a8e79be392ab0de8b467043b53faa39c4d372435fdeab305690e8b1daa6ac712",
+    "target_digest": "abdfd3832aeb963b5230cf351ab65796b7d262711d44cea48f97b777d0bef50e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Clark Kimberling",
+      "Peter J. C. Moses"
+    ],
+    "locator": "§4, Conjecture 15, printed and PDF p. 12. 第 4 节猜想 15，印刷页及 PDF 第 12 页。",
+    "path": "README.md",
+    "prior_credit": "Kimberling and Moses posed Conjecture 15 in 2021. Theorem 3 in their paper gives the unshifted solution, and Ilya Bogdanov’s 2019 MathOverflow answer gives the unshifted formula and bounds for offset one. The later TrureTuring theorem KimberlingMosesOffsets.conjecture15 proves the full offset-0 and offset-3 comparison for every pair of qualifying solutions.",
+    "revision": "88fb5e1e4eb9fba39f0224ade63bc516fbec02a2",
+    "sha256": "a8e79be392ab0de8b467043b53faa39c4d372435fdeab305690e8b1daa6ac712"
+  },
+  "source_digest": "a8e79be392ab0de8b467043b53faa39c4d372435fdeab305690e8b1daa6ac712",
+  "sources": {
+    "README.md": {
+      "sha256": "a8e79be392ab0de8b467043b53faa39c4d372435fdeab305690e8b1daa6ac712"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Order.Monotone.Basic\n\n/-- A zero-indexed complementary solution with offset `c`. -/\nstructure KimberlingMosesSolution (c : ℕ) (a b : ℕ → ℕ) : Prop where\n  a_strict : StrictMono a\n  b_strict : StrictMono b\n  a_positive : ∀ n, 0 < a n\n  b_positive : ∀ n, 0 < b n\n  disjoint : ∀ i j, a i ≠ b j\n  covers : ∀ x, 0 < x → (∃ i, a i = x) ∨ (∃ j, b j = x)\n  initial : b 0 = 1\n  recurrence : ∀ n, a n = b (2 * n) + b (4 * n) + c\n\n/-- Kimberling–Moses Conjecture 15, §4, printed p. 12. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (a b aHat bHat : ℕ → ℕ),\n    KimberlingMosesSolution 0 a b → KimberlingMosesSolution 3 aHat bHat →\n    ∀ n : ℕ, (aHat n : ℤ) - (a n : ℤ) = if n % 3 = 0 then 3 else 2\n",
+    "state": "preparing",
+    "target_digest": "abdfd3832aeb963b5230cf351ab65796b7d262711d44cea48f97b777d0bef50e"
+  },
+  "target_id": "proposition"
+}
